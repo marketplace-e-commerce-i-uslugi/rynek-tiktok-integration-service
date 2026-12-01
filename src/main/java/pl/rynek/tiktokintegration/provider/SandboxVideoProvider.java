@@ -8,7 +8,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Component;
 
 /**
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
  * czytamy z samego adresu, bez połączenia z internetem. Tokeny niosą identyfikator konta, więc dostawca nie ma stanu.
  */
 @Component
-@ConditionalOnProperty(name = "rynek.tiktok.provider", havingValue = SandboxVideoProvider.NAME)
+@ConditionalOnExpression(ProviderSelection.SANDBOX_ON)
 public class SandboxVideoProvider implements VideoProvider {
 
     public static final String NAME = "sandbox";

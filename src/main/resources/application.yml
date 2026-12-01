@@ -23,9 +23,14 @@ rynek:
     jwk-set-uri: ${IDENTITY_SERVICE_URL:http://localhost:8081}/internal/auth/jwks
     issuer: ${JWT_ISSUER:rynek-identity}
   tiktok:
-    # Dostawca wideo za interfejsem VideoProvider. Na razie jest tylko „sandbox” (symulator TikToka: zgoda OAuth, filmy konta,
-    # odtwarzacz, publikacja). Prawdziwy TikTok wymaga client_key i client_secret z konsoli deweloperskiej oraz audytu aplikacji.
-    provider: ${TIKTOK_PROVIDER:sandbox}
+    # Dostawca wideo za interfejsem VideoProvider: „sandbox” (symulator TikToka: zgoda OAuth, filmy konta, odtwarzacz,
+    # publikacja) albo „tiktok”. Pusty: TikTok włącza się sam, gdy jest TIKTOK_CLIENT_KEY, a bez klucza działa symulator.
+    provider: ${TIKTOK_PROVIDER:}
+    # Klucze aplikacji z konsoli TikTok for Developers. redirect_uri: <TIKTOK_PUBLIC_URL>/api/v1/tiktok/callback.
+    client-key: ${TIKTOK_CLIENT_KEY:}
+    client-secret: ${TIKTOK_CLIENT_SECRET:}
+    # Zakresy bez audytu; video.upload i video.publish wymagają zatwierdzenia aplikacji przez TikTok.
+    scopes: ${TIKTOK_SCOPES:user.info.basic,video.list}
     # Adres gatewaya widoczny z przeglądarki (strony symulatora i redirect_uri).
     public-url: ${TIKTOK_PUBLIC_URL:http://localhost:8080}
     # Adres frontendu, na który wracamy po zgodzie (albo odmowie) na stronie TikToka.

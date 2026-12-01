@@ -2,7 +2,7 @@
 
 Mikroserwis platformy **Rynek**: `tiktok-integration-service` — TikTok (konto, filmy, publikowanie)
 
-Zakres, endpointy i zdarzenia są opisane w `README.md`. Wszystkie endpointy działają na symulatorze `sandbox` za interfejsem `VideoProvider`; prawdziwego TikToka i Kafki nie dodawaj bez wyraźnej prośby.
+Zakres, endpointy i zdarzenia są opisane w `README.md`. Endpointy działają na symulatorze `sandbox` albo na prawdziwym TikToku (`provider.TikTokVideoProvider`; wybór w `provider.ProviderSelection`: TikTok włącza się z `TIKTOK_CLIENT_KEY`, a wtedy symulator jest wyłączony) za interfejsem `VideoProvider`. Publikacji z Rynku na prawdziwym TikToku nie ma (wymaga audytu). Kafki nie dodawaj bez wyraźnej prośby.
 
 ## Wspólne konwencje API (§1 dokumentu architektury)
 

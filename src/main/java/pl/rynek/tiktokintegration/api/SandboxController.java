@@ -4,7 +4,7 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.HtmlUtils;
 import pl.rynek.tiktokintegration.connection.OauthState;
 import pl.rynek.tiktokintegration.connection.OauthStateRepository;
+import pl.rynek.tiktokintegration.provider.ProviderSelection;
 import pl.rynek.tiktokintegration.provider.SandboxVideoProvider;
 import pl.rynek.tiktokintegration.video.Video;
 import pl.rynek.tiktokintegration.video.VideoService;
@@ -30,7 +31,7 @@ import pl.rynek.tiktokintegration.video.VideoService;
  * przeglądarka wysyła formularz z {@code Origin: null}, który filtr CORS gatewaya odrzuca (403). Tak samo jak w symulatorze płatności.
  */
 @RestController
-@ConditionalOnProperty(name = "rynek.tiktok.provider", havingValue = SandboxVideoProvider.NAME)
+@ConditionalOnExpression(ProviderSelection.SANDBOX_ON)
 public class SandboxController {
 
     private static final String STYLE = """

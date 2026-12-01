@@ -2,7 +2,7 @@
 
 `tiktok-integration-service` — TikTok (konto, filmy, publikowanie)
 
-> Status: **działa na symulatorze `sandbox`** (PostgreSQL, Flyway, JWT z JWKS, bez Kafki). Prawdziwego dostawcy TikTok nie ma, bo wymaga `client_key` i `client_secret` z konsoli deweloperskiej oraz audytu aplikacji; jest za interfejsem `VideoProvider`, więc dojdzie bez zmian w reszcie systemu.
+> Status: **działa na symulatorze `sandbox`** (PostgreSQL, Flyway, JWT z JWKS, bez Kafki). Prawdziwy TikTok (Login Kit v2, Display API, oEmbed) włącza się sam, gdy są `TIKTOK_CLIENT_KEY` i `TIKTOK_CLIENT_SECRET`; symulator i jego strony są wtedy wyłączone. `redirect_uri` do zarejestrowania w konsoli TikToka to `<TIKTOK_PUBLIC_URL>/api/v1/tiktok/callback`, a zakresy domyślnie `user.info.basic` i `video.list` (bez audytu). Publikacji filmów z Rynku (`posts`) prawdziwy dostawca nie obsługuje, bo Content Posting API wymaga zatwierdzenia aplikacji przez TikTok; webhooków TikToka też nie obsługujemy.
 
 - **Połączenie konta:** `connect/url` zwraca adres strony zgody symulatora (z jednorazowym, 10-minutowym `state`), „Zezwól” wraca na `callback`, który wymienia kod na tokeny (zapis zaszyfrowany AES-GCM kluczem `TIKTOK_TOKEN_KEY`), robi pierwszą synchronizację i przekierowuje na `/sprzedawca/filmy?tiktok=connected|denied|error`.
 - **Filmy konta:** symulator oddaje 8 stałych filmów na konto (6 pionowych, 2 poziome). Synchronizacja (ręczna, przy łączeniu i co 12 h) dodaje, odświeża i oznacza usunięte (`REMOVED` znika z odtwarzania i Shortów; oferta zachowuje `videoId` i pokazuje się bez filmu).
